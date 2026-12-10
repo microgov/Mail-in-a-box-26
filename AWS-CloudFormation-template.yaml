@@ -393,6 +393,7 @@ Resources:
             # Duplicity 3.x refuses to restore into a non-empty directory (useradd -m populated /etc/skel)
             find "$STORAGE_ROOT" -mindepth 1 -delete
             duplicity restore "$S3_URL" "$STORAGE_ROOT"
+            rm -rf "$STORAGE_ROOT/backup/cache"
             mkdir -p "$STORAGE_ROOT/backup"
             set +x
             echo "$PASSPHRASE_FULL" | tr ' ' '\n' > "$STORAGE_ROOT/backup/secret_key.txt"
