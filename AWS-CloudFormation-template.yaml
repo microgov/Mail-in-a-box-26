@@ -306,7 +306,6 @@ Resources:
           # remove the downloaded zip and extracted installer directory  so they don't sit in /tmp during the rest of setup
           rm -rf /tmp/aws /tmp/awscliv2.zip
           export PATH=$PATH:/usr/local/bin:/opt/aws/bin
-          export PATH=$PATH:/usr/local/bin:/opt/aws/bin
           hash -r
           # Ensure CloudFormation is signaled on exit/failure
           trap '/opt/aws/bin/cfn-signal -e $? --stack ${AWS::StackName} --resource EC2Instance --region ${AWS::Region}' EXIT
