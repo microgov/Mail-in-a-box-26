@@ -372,7 +372,7 @@ Resources:
 
           # Use disk-backed /var/tmp on <=1GB RAM instances to prevent tmpfs exhaustion during duplicity restore & Nextcloud download
           if [[ "${InstanceType}" == "t4g.nano" || "${InstanceType}" == "t4g.micro" ]]; then
-            export TMPDIR=/var/tmp
+            systemctl mask tmp.mount
           fi
 
           # 7. Restore from S3 Backup (if RestorePrefix is provided)
